@@ -1,8 +1,6 @@
 #pragma once
-#include <iostream>
+#import <Foundation/Foundation.h>
 #include <os/log.h>
-
-#define LOG(fmt, ...) os_log(OS_LOG_DEFAULT, "[FF-AC-Test] " fmt, ##__VA_ARGS__)
 
 namespace Utils {
     template <typename T>
@@ -16,5 +14,13 @@ namespace Utils {
         } else {
             dispatch_async(dispatch_get_main_queue(), block);
         }
+    }
+    
+    inline void Log(const char* msg) {
+        os_log(OS_LOG_DEFAULT, "[FF-AC-Test] %s", msg);
+    }
+    
+    inline void LogNS(NSString* msg) {
+        NSLog(@"[FF-AC-Test] %@", msg);
     }
 }
