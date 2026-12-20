@@ -3,6 +3,6 @@
 
 namespace Hooks {
     void Initialize() {
-        LOG(@"Hooks initialized. Ready for game function hooking.");
+        Utils::LogNS(@"Hooks initialized. Ready for game function hooking.");
     }
 }
